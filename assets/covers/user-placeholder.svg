@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" role="img" aria-label="用户上架教材的默认封面插画">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20243b"/>
+      <stop offset="0.52" stop-color="#171a2b"/>
+      <stop offset="1" stop-color="#0d0e17"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3054"/>
+      <stop offset="1" stop-color="#171a2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="640" fill="url(#bg)"/>
+  <circle cx="410" cy="82" r="190" fill="#5e6ad2" opacity="0.13"/>
+  <circle cx="62" cy="584" r="155" fill="#8e98ff" opacity="0.08"/>
+  <circle cx="240" cy="292" r="154" fill="none" stroke="#8e98ff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <circle cx="240" cy="292" r="124" fill="none" stroke="#8e98ff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <g transform="translate(240 286)">
+    <rect x="-88" y="-112" width="176" height="224" rx="12" fill="url(#book)" stroke="#8e98ff" stroke-width="2.5"/>
+    <path d="M-64 -70 C-36 -82 -14 -78 0 -64 C14 -78 36 -82 64 -70" fill="none" stroke="#c4caff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 -64 V72" stroke="#8e98ff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-64 -34 C-38 -44 -15 -40 0 -26 C15 -40 38 -44 64 -34" fill="none" stroke="#8e98ff" stroke-opacity="0.58" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-64 2 C-38 -8 -15 -4 0 10 C15 -4 38 -8 64 2" fill="none" stroke="#8e98ff" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-64 38 C-38 28 -15 32 0 46 C15 32 38 28 64 38" fill="none" stroke="#8e98ff" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="240" y="533" text-anchor="middle" fill="#c4caff" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" letter-spacing="5">BOOKLOOP</text>
+  <text x="240" y="566" text-anchor="middle" fill="#8b93b8" font-family="Microsoft YaHei, sans-serif" font-size="17" letter-spacing="2">用户新上架教材</text>
+  <text x="240" y="593" text-anchor="middle" fill="#686f8e" font-family="Microsoft YaHei, sans-serif" font-size="13" letter-spacing="1">等待上传实拍书封</text>
+</svg>

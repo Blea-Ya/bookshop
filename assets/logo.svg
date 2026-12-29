@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="书循环">
+  <rect width="32" height="32" rx="8" fill="#5e6ad2"/>
+  <path d="M6.8 10.2c3.25-1.02 6.12-.5 8.4 1.22v11.5c-2.28-1.72-5.15-2.24-8.4-1.22V10.2Z" fill="#f7f8f8"/>
+  <path d="M25.2 10.2c-3.25-1.02-6.12-.5-8.4 1.22v11.5c2.28-1.72 5.15-2.24 8.4-1.22V10.2Z" fill="#f7f8f8" fill-opacity=".68"/>
+  <path d="M16 11.42v11.5" stroke="#5e6ad2" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M19.4 14.1c1.25.06 2.42.31 3.46.77" stroke="#5e6ad2" stroke-width="1.15" stroke-linecap="round" opacity=".6"/>
+  <path d="M10.2 15.32c1.1-.25 2.2-.3 3.32-.14" stroke="#5e6ad2" stroke-width="1.15" stroke-linecap="round" opacity=".6"/>
+</svg>
