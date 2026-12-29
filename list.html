@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#010102">
+  <meta name="description" content="书循环 BookLoop · 在售教材筛选列表。按学院、专业、年级、课程、课程类型、成色、价格区间筛选，并按价格或上架时间排序。">
+  <title>筛选列表 · 书循环 BookLoop</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/books.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/list.css">
+</head>
+<body data-page="list">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ==================== 顶栏（与首页共用 Linear 风格样式） ==================== -->
+  <header class="site-header home-header" id="list-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo.svg" width="28" height="28" alt="">
+        <span class="brand__name">书循环</span>
+        <span class="brand__en" aria-hidden="true">BookLoop</span>
+      </a>
+
+      <nav class="home-nav" id="list-nav" aria-label="主导航">
+        <a class="home-nav__link" href="index.html">首页</a>
+        <a class="home-nav__link" href="index.html#books">在售推荐</a>
+        <a class="home-nav__link" href="list.html" aria-current="page">筛选列表</a>
+        <a class="home-nav__link" href="index.html#colleges">热门学院</a>
+        <a class="home-nav__link" href="profile.html">个人中心</a>
+      </nav>
+
+      <div class="home-account" id="list-account">
+        <a class="home-account__login" href="login.html">登录</a>
+        <a class="btn btn--primary home-account__register" href="register.html">注册</a>
+      </div>
+
+      <button class="home-menu-toggle" id="list-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="list-nav">
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="list-main" id="main" tabindex="-1">
+    <div class="list-container">
+      <!-- ==================== 页面标题 ==================== -->
+      <header class="list-heading">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 6 6 6-6 6"></path>
+          </svg>
+          <span aria-current="page">筛选列表</span>
+        </nav>
+        <p class="eyebrow list-heading__eyebrow">在售教材 · 筛选列表</p>
+        <h1 class="list-heading__title">找一本刚好需要的教材</h1>
+        <p class="list-heading__lead">按学院、专业、年级、课程逐级筛选，再结合课程类型、成色与价格区间，找到最适合你的那一本。</p>
+      </header>
+
+      <div class="list-layout">
+        <!-- ==================== 左侧筛选面板 ==================== -->
+        <aside class="filter-panel" id="filter-panel" aria-label="筛选条件">
+          <div class="filter-panel__head">
+            <h2 class="filter-panel__title">筛选条件</h2>
+            <button class="link-button" id="filter-reset-top" type="button">清空筛选</button>
+          </div>
+
+          <!-- 关键词 -->
+          <form class="filter-group filter-search" id="filter-search-form" role="search" aria-label="搜索在售教材">
+            <label class="filter-label" for="filter-keyword">关键词</label>
+            <div class="filter-search__box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.4-3.4"></path>
+              </svg>
+              <input class="filter-search__input" id="filter-keyword" type="search" placeholder="书名 / 作者 / 课程" autocomplete="off" maxlength="40">
+              <button class="filter-search__submit" type="submit" aria-label="应用关键词搜索" title="搜索">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- 学院 → 专业 → 年级 → 课程 四级联动 -->
+          <div class="filter-group">
+            <h3 class="filter-group__title">学院与课程</h3>
+            <div class="filter-selects">
+              <label class="filter-field" for="filter-college">
+                <span class="filter-label">学院</span>
+                <span class="filter-select-wrap">
+                  <select class="filter-select" id="filter-college" name="college">
+                    <option value="">全部学院</option>
+                  </select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+              </label>
+              <label class="filter-field" for="filter-major">
+                <span class="filter-label">专业</span>
+                <span class="filter-select-wrap">
+                  <select class="filter-select" id="filter-major" name="major" disabled>
+                    <option value="">先选择学院</option>
+                  </select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+              </label>
+              <label class="filter-field" for="filter-grade">
+                <span class="filter-label">年级</span>
+                <span class="filter-select-wrap">
+                  <select class="filter-select" id="filter-grade" name="grade" disabled>
+                    <option value="">先选择专业</option>
+                  </select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+              </label>
+              <label class="filter-field" for="filter-course">
+                <span class="filter-label">课程</span>
+                <span class="filter-select-wrap">
+                  <select class="filter-select" id="filter-course" name="course" disabled>
+                    <option value="">先选择年级</option>
+                  </select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 课程类型（书籍分类） -->
+          <div class="filter-group">
+            <div class="filter-group__head">
+              <h3 class="filter-group__title">课程类型</h3>
+              <span class="filter-group__hint">可多选</span>
+            </div>
+            <div class="filter-pills" id="filter-categories" role="group" aria-label="课程类型"></div>
+          </div>
+
+          <!-- 成色 -->
+          <div class="filter-group">
+            <div class="filter-group__head">
+              <h3 class="filter-group__title">成色</h3>
+              <span class="filter-group__hint">可多选</span>
+            </div>
+            <div class="filter-pills filter-pills--conditions" id="filter-conditions" role="group" aria-label="成色"></div>
+          </div>
+
+          <!-- 价格区间 -->
+          <div class="filter-group">
+            <div class="filter-group__head">
+              <h3 class="filter-group__title">价格区间</h3>
+              <span class="filter-group__hint">按售价</span>
+            </div>
+            <div class="filter-price-inputs">
+              <label class="filter-price-field" for="filter-min-price">
+                <span>最低价</span>
+                <span class="filter-price-wrap">
+                  <span aria-hidden="true">¥</span>
+                  <input id="filter-min-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="不限">
+                </span>
+              </label>
+              <span class="filter-price-sep" aria-hidden="true">—</span>
+              <label class="filter-price-field" for="filter-max-price">
+                <span>最高价</span>
+                <span class="filter-price-wrap">
+                  <span aria-hidden="true">¥</span>
+                  <input id="filter-max-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="不限">
+                </span>
+              </label>
+            </div>
+            <p class="filter-price-error" id="filter-price-error" role="alert" hidden></p>
+            <div class="filter-price-presets" id="filter-price-presets" role="group" aria-label="常用价格区间">
+              <button class="filter-price-preset" type="button" data-price-range="all" aria-pressed="true">不限</button>
+              <button class="filter-price-preset" type="button" data-price-range="under20" aria-pressed="false">20 元以下</button>
+              <button class="filter-price-preset" type="button" data-price-range="20-30" aria-pressed="false">20–30 元</button>
+              <button class="filter-price-preset" type="button" data-price-range="30-40" aria-pressed="false">30–40 元</button>
+              <button class="filter-price-preset" type="button" data-price-range="over40" aria-pressed="false">40 元以上</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ==================== 右侧结果区 ==================== -->
+        <section class="list-results" id="list-results" aria-labelledby="results-title">
+          <h2 class="sr-only" id="results-title">在售教材筛选结果</h2>
+
+          <div class="list-toolbar">
+            <div class="list-toolbar__left">
+              <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6h16M7 12h10M10 18h4"></path>
+                </svg>
+                <span>筛选条件</span>
+                <span class="filter-toggle__count" id="filter-active-count" hidden>0</span>
+                <svg class="filter-toggle__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <p class="list-summary" id="list-summary" role="status" aria-live="polite">正在加载在售教材…</p>
+            </div>
+            <div class="list-sort">
+              <label class="list-sort__label" for="sort-select">排序方式</label>
+              <span class="list-sort__control">
+                <select class="list-sort__select" id="sort-select">
+                  <option value="default">综合推荐</option>
+                  <option value="price-asc">价格：从低到高</option>
+                  <option value="price-desc">价格：从高到低</option>
+                  <option value="time-desc">上架时间：最新优先</option>
+                  <option value="time-asc">上架时间：最早优先</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- 当前生效的筛选标签（由 JS 渲染，每个可单独移除） -->
+          <div class="shelf-filters list-active" id="list-active" aria-label="当前生效的筛选条件" hidden></div>
+
+          <!-- 结果卡片（由 js/list.js 渲染） -->
+          <div class="book-grid list-book-grid" id="list-grid"></div>
+          <noscript><p class="list-summary">请启用 JavaScript 查看筛选结果。</p></noscript>
+
+          <!-- 分页 -->
+          <nav class="shelf-pagination list-pagination" id="list-pagination" aria-label="筛选结果分页" hidden></nav>
+
+          <!-- 空状态 -->
+          <div class="shelf-empty list-empty" id="list-empty" hidden>
+            <span class="shelf-empty__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.4-3.4"></path>
+              </svg>
+            </span>
+            <h3 class="shelf-empty__title">没有找到符合条件的教材</h3>
+            <p class="shelf-empty__text">试着放宽价格区间、更换成色，或清空部分筛选条件。</p>
+            <button class="btn btn--primary" id="list-empty-clear" type="button">清空筛选</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer home-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 书循环 BookLoop · 校园二手教材循环平台</p>
+      <p>前端课程演示 · 数据仅保存在当前浏览器</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="list-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/book-card.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

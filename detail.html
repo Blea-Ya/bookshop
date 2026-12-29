@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#010102">
+  <meta name="description" content="书循环 BookLoop · 教材详情：查看真实封面、成色与折扣、原价售价、卖家信息、留言区和同课程相关推荐。">
+  <title>教材详情 · 书循环 BookLoop</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/books.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body data-page="detail">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ==================== 顶栏（与首页一致） ==================== -->
+  <header class="site-header home-header" id="detail-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo.svg" width="28" height="28" alt="">
+        <span class="brand__name">书循环</span>
+        <span class="brand__en" aria-hidden="true">BookLoop</span>
+      </a>
+
+      <nav class="home-nav" id="detail-nav" aria-label="主导航">
+        <a class="home-nav__link" href="index.html">首页</a>
+        <a class="home-nav__link" href="index.html#books">在售推荐</a>
+        <a class="home-nav__link" href="profile.html">个人中心</a>
+      </nav>
+
+      <div class="home-account" id="detail-account">
+        <a class="home-account__login" href="login.html">登录</a>
+        <a class="btn btn--primary home-account__register" href="register.html">注册</a>
+      </div>
+
+      <button class="home-menu-toggle" id="detail-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="detail-nav">
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="detail-main" id="main" tabindex="-1">
+    <div class="detail-container">
+      <nav class="breadcrumb detail-breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        <a href="index.html#books">在售教材</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        <span id="detail-breadcrumb-current" aria-current="page">教材详情</span>
+      </nav>
+
+      <!-- 无效 / 已删除的教材 -->
+      <div class="detail-error" id="detail-error" hidden>
+        <span class="detail-error__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"></path>
+            <path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H20"></path>
+            <path d="m9.5 8 5 5m0-5-5 5"></path>
+          </svg>
+        </span>
+        <h1 class="detail-error__title">没有找到这本教材</h1>
+        <p class="detail-error__text">链接里的教材编号无效，可能已经下架或被移除。回到在售教材看看其他书吧。</p>
+        <a class="btn btn--primary" href="index.html#books">返回在售教材</a>
+      </div>
+
+      <div id="detail-content">
+        <!-- ==================== 封面 / 书籍信息 / 卖家 ==================== -->
+        <div class="detail-hero">
+          <section class="detail-gallery" aria-label="教材封面">
+            <div class="detail-cover-frame">
+              <img class="detail-cover" id="detail-cover" src="assets/covers/b001.jpg" width="480" height="640" alt="">
+              <span class="detail-status" id="detail-status" data-status="on-sale"><span class="detail-status__dot" aria-hidden="true"></span><span id="detail-status-text">在售</span></span>
+            </div>
+           
+          </section>
+
+          <section class="detail-info" aria-labelledby="detail-title">
+            <div class="detail-tag-row">
+              <span class="detail-category" id="detail-category">教材教辅</span>
+              <span class="condition-tag" id="detail-condition" data-condition="nine">九成新</span>
+            </div>
+
+            <h1 class="detail-title" id="detail-title">正在读取教材信息…</h1>
+            <p class="detail-author">作者：<span id="detail-author">—</span></p>
+            <p class="detail-course">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 9 9-5 9 5-9 5-9-5Z"></path><path d="M7 11.5V16c2.5 2 7.5 2 10 0v-4.5"></path><path d="M21 9v6"></path>
+              </svg>
+              <span id="detail-course">适用课程信息</span>
+            </p>
+
+            <!-- 成色 & 折扣 & 原价 / 售价 -->
+            <div class="detail-price-panel">
+              <div class="detail-price-main">
+                <span class="detail-price-label">售价</span>
+                <span class="detail-price" id="detail-price">¥0.00</span>
+              </div>
+              <div class="detail-price-rest">
+                <span class="detail-original-wrap"><span class="detail-price-small-label">原价</span><del class="detail-original" id="detail-original">¥0.00</del></span>
+                <span class="discount-chip detail-discount-chip" id="detail-discount">— 折</span>
+                <span class="detail-save" id="detail-save">省 ¥0.00</span>
+              </div>
+              <p class="detail-price-note">当前成色：<span class="condition-tag" id="detail-condition-price" data-condition="nine">九成新</span></p>
+            </div>
+
+            <div class="detail-actions">
+              <a class="btn btn--primary detail-buy" id="detail-buy" href="pay.html?book=b001">
+                <span id="detail-buy-label">立即购买</span>
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+              </a>
+              <button class="btn btn--secondary detail-favorite" id="detail-favorite" type="button" aria-pressed="false">
+                <svg class="detail-favorite__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11a1.5 1.5 0 0 1 1.5 1.5V21l-7-4-7 4V5.5A1.5 1.5 0 0 1 6.5 4Z"></path></svg>
+                <span id="detail-favorite-label">收藏</span>
+              </button>
+            </div>
+            <p class="detail-owner-note" id="detail-owner-note" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6L12 3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <span>这是你上架的教材，不能购买自己的书。可以到<a href="profile.html#selling">个人中心「我的在售」</a>查看它。</span>
+            </p>
+            <p class="detail-demo-note">
+          
+            </p>
+          </section>
+
+          <aside class="detail-seller" aria-labelledby="seller-title">
+            <div class="detail-seller__head">
+              <h2 id="seller-title">卖家信息</h2>
+              <span class="detail-seller__badge">校园卖家</span>
+            </div>
+            <div class="detail-seller__profile">
+              <span class="detail-seller__avatar" id="detail-seller-avatar" aria-hidden="true">B</span>
+              <div class="detail-seller__identity">
+                <p class="detail-seller__name" id="detail-seller-name">Blea</p>
+                <p class="detail-seller__sub">书循环 · 校园二手书卖家</p>
+              </div>
+            </div>
+            <dl class="detail-seller__facts">
+              <div><dt>在售教材</dt><dd><strong id="detail-seller-count">36</strong> 本</dd></div>
+              <div><dt>交易方式</dt><dd>校内自提，与卖家协商</dd></div>
+              <div><dt>联系方式</dt><dd>支付成功后弹出微信二维码</dd></div>
+            </dl>
+            
+          </aside>
+        </div>
+
+        <!-- ==================== 留言区 / 同课程相关推荐 ==================== -->
+        <div class="detail-lower">
+          <section class="detail-panel detail-comments" id="comments" aria-labelledby="comments-title">
+            <div class="detail-panel__head">
+              <div>
+                <h2 id="comments-title">留言区 <span class="detail-count" id="comments-count">0</span></h2>
+              </div>
+            </div>
+
+            <ul class="comment-list" id="comment-list" aria-live="polite"></ul>
+            <div class="comment-empty" id="comment-empty" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11.5a8 8 0 0 1-8 8H5.5L3 22v-5.3A8.3 8.3 0 0 1 4 7a8 8 0 0 1 16 4.5Z"></path>
+                <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"></path>
+              </svg>
+              <p>还没有留言，来问第一个问题吧。</p>
+            </div>
+
+            <form class="comment-form" id="comment-form" novalidate>
+              
+              <label class="comment-field" for="comment-text">
+                <span class="comment-label">留言内容</span>
+                <textarea class="comment-textarea" id="comment-text" name="message" rows="3" maxlength="200" placeholder="例如：书里有笔记吗？可以校内自提吗？"></textarea>
+              </label>
+              <div class="comment-form__footer">
+                <span class="comment-form__count" id="comment-char-count">0 / 200</span>
+                <span class="comment-form__error" id="comment-error" role="alert" hidden></span>
+                <button class="btn btn--primary comment-submit" id="comment-submit" type="submit">发布留言</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="detail-panel detail-related" aria-labelledby="related-title">
+            <div class="detail-panel__head detail-panel__head--stacked">
+              <div>
+                <p class="eyebrow">继续看看</p>
+                <h2 id="related-title">同课程相关推荐</h2>
+              </div>
+            </div>
+            <p class="detail-related__note" id="related-note"></p>
+            <div class="related-list" id="related-list"></div>
+            <a class="detail-related__more" href="index.html#books">
+              查看全部在售教材
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer home-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 书循环 BookLoop · 校园二手教材循环平台</p>
+     
+    </div>
+  </footer>
+
+  <div class="toast" id="detail-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

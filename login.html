@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#010102">
+  <title>登录 · 书循环 BookLoop</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="login.html">
+        <img class="brand__mark" src="assets/logo.svg" width="28" height="28" alt="">
+        <span class="brand__name">书循环</span>
+        <span class="brand__en" aria-hidden="true">BookLoop</span>
+      </a>
+      <nav class="site-nav" aria-label="账户导航">
+        <a class="site-nav__link" href="login.html" aria-current="page">登录</a>
+        <a class="site-nav__link" href="register.html">注册</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-shell" id="main" tabindex="-1">
+    <!-- 左侧：品牌叙事 + 产品界面预览 -->
+    <section class="auth-intro" aria-labelledby="intro-title">
+      <p class="eyebrow auth-intro__eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        校园二手教材市场
+      </p>
+      <h1 class="auth-intro__title" id="intro-title">你读过的书<br>有人还需要它</h1>
+    </section>
+
+    <!-- 右侧：认证面板 -->
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-card">
+        <div id="login-view">
+          <h2 class="auth-card__title" id="login-title">登录书循环</h2>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="form-banner" id="login-banner" role="status" data-type="info" hidden></div>
+
+            <div class="demo-card" aria-labelledby="demo-title">
+              <div class="demo-card__head">
+                <span class="demo-card__title" id="demo-title">演示账号</span>
+                <button class="link-button" id="fill-demo" type="button">一键填入</button>
+              </div>
+              <div class="demo-card__creds">
+                <span class="credential">
+                  <span class="credential__label">账号</span>
+                  <code class="credential__value" data-demo-value="username">admin</code>
+                </span>
+                <span class="credential">
+                  <span class="credential__label">密码</span>
+                  <code class="credential__value" data-demo-value="password">123456</code>
+                </span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="login-username">账号</label>
+              <div class="field__control">
+                <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 21c0-4 3.6-6.2 8-6.2s8 2.2 8 6.2"></path>
+                </svg>
+                <input class="input" id="login-username" name="username" type="text" placeholder="请输入用户名" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="16" aria-describedby="login-username-error">
+              </div>
+              <p class="field__error" id="login-username-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="login-password">密码</label>
+              <div class="field__control">
+                <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="10.5" width="16" height="10.5" rx="2"></rect>
+                  <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+                </svg>
+                <input class="input input--with-toggle" id="login-password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required maxlength="20" aria-describedby="login-password-error">
+                <button class="pw-toggle" type="button" data-password-toggle="login-password" aria-label="显示密码" aria-pressed="false" title="显示密码">
+                  <svg class="pw-toggle__icon pw-toggle__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg class="pw-toggle__icon pw-toggle__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 12S6 5.5 12 5.5c1.5 0 2.9.4 4.2 1"></path>
+                    <path d="M21.5 12S18 18.5 12 18.5c-1.5 0-2.9-.4-4.2-1"></path>
+                    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+                    <path d="M3 3l18 18"></path>
+                  </svg>
+                </button>
+              </div>
+              <p class="field__error" id="login-password-error" role="alert" hidden></p>
+            </div>
+
+            <button class="btn btn--primary btn--block auth-submit" id="login-submit" type="submit" data-state="idle">
+              <span class="btn__spinner" aria-hidden="true"></span>
+              <svg class="btn__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12.5 4.2 4.2L19 6.8"></path>
+              </svg>
+              <span class="btn__label">登录</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </form>
+
+          <p class="auth-alt">还没有账号？<a class="link" href="register.html">立即注册</a></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 登录成功后的全屏欢迎状态（由 JS 切换显示，常驻于登录页） -->
+    <section class="login-success" id="login-success" tabindex="-1" aria-labelledby="login-success-title" hidden>
+      <div class="login-success__content">
+        <p class="login-success__brand">
+          <img class="login-success__logo" src="assets/logo.svg" width="32" height="32" alt="">
+          <span class="login-success__brand-name">书循环</span>
+        </p>
+
+        <span class="login-success__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12.5 4.2 4.2L19 6.8"></path>
+          </svg>
+        </span>
+
+        <h2 class="login-success__title" id="login-success-title">登录成功</h2>
+        <p class="login-success__welcome">欢迎使用书循环</p>
+        <p class="login-success__desc">正在跳转到首页...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 书循环 BookLoop · 校园二手教材循环平台</p>
+      <p>前端课程演示 · 数据仅保存在当前浏览器</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

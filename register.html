@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#010102">
+  <meta name="description" content="注册书循环 BookLoop">
+  <title>注册 · 书循环 BookLoop</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="login.html">
+        <img class="brand__mark" src="assets/logo.svg" width="28" height="28" alt="">
+        <span class="brand__name">书循环</span>
+        <span class="brand__en" aria-hidden="true">BookLoop</span>
+      </a>
+      <nav class="site-nav" aria-label="账户导航">
+        <a class="site-nav__link" href="login.html">登录</a>
+        <a class="site-nav__link" href="register.html" aria-current="page">注册</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-shell" id="main" tabindex="-1">
+    <!-- 左侧：品牌叙事 + 产品界面预览 -->
+    <section class="auth-intro" aria-labelledby="intro-title">
+      <p class="eyebrow auth-intro__eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        校园二手教材循环
+      </p>
+      <h1 class="auth-intro__title" id="intro-title">读过的书，<br>还在被需要。</h1>
+      <aside class="market-preview" aria-label="在售教材界面预览">
+        <div class="market-preview__top">
+          <span class="market-preview__label">在售教材</span>
+          <span class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            本周流转中
+          </span>
+        </div>
+        <ul class="market-preview__list">
+          <li class="preview-row">
+            <div class="preview-cover" aria-hidden="true">
+              <span class="preview-cover__glyph">数</span>
+              <span class="preview-cover__code">CS·01</span>
+            </div>
+            <div class="preview-row__body">
+              <p class="preview-row__title">数据结构（C语言版）</p>
+              <p class="preview-row__meta">软件工程 · 大二 · 数据结构</p>
+            </div>
+            <div class="preview-row__side">
+              <div class="preview-row__tags">
+                <span class="condition-tag" data-condition="nine">九成新</span>
+                <span class="discount-chip">4.1 折</span>
+              </div>
+              <p class="preview-price">
+                <span class="preview-price__now">¥18.50</span>
+                <del class="preview-price__old">¥45.00</del>
+              </p>
+            </div>
+          </li>
+          <li class="preview-row">
+            <div class="preview-cover" aria-hidden="true">
+              <span class="preview-cover__glyph">代</span>
+              <span class="preview-cover__code">MA·02</span>
+            </div>
+            <div class="preview-row__body">
+              <p class="preview-row__title">线性代数（第六版）</p>
+              <p class="preview-row__meta">信息管理 · 大一 · 线性代数</p>
+            </div>
+            <div class="preview-row__side">
+              <div class="preview-row__tags">
+                <span class="condition-tag" data-condition="eight">八成新</span>
+                <span class="discount-chip">4.5 折</span>
+              </div>
+              <p class="preview-price">
+                <span class="preview-price__now">¥14.40</span>
+                <del class="preview-price__old">¥32.00</del>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- 右侧：注册表单 -->
+    <section class="auth-panel" aria-labelledby="register-title">
+      <div class="auth-card">
+        <h2 class="auth-card__title" id="register-title">创建你的账号</h2>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="form-banner" id="register-banner" role="status" data-type="info" hidden></div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="reg-username">用户名</label>
+              <span class="field__hint" id="reg-username-hint">3–16 位字母、数字或下划线</span>
+            </div>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 3.6-6.2 8-6.2s8 2.2 8 6.2"></path>
+              </svg>
+              <input class="input" id="reg-username" name="username" type="text" placeholder="例如：lin_xiaoyu" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="16" aria-describedby="reg-username-hint reg-username-error">
+            </div>
+            <p class="field__error" id="reg-username-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="reg-nickname">昵称</label>
+              <span class="field__hint" id="reg-nickname-hint">2–12 个字符</span>
+            </div>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8.5 14.2c.9 1.2 2 1.8 3.5 1.8s2.6-.6 3.5-1.8"></path>
+                <path d="M9 9.5h.01M15 9.5h.01"></path>
+              </svg>
+              <input class="input" id="reg-nickname" name="nickname" type="text" placeholder="同学们怎么称呼你" autocomplete="nickname" required maxlength="12" aria-describedby="reg-nickname-hint reg-nickname-error">
+            </div>
+            <p class="field__error" id="reg-nickname-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="reg-password">密码</label>
+              <span class="field__hint" id="reg-password-hint">6–20 位字母、数字或符号</span>
+            </div>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10.5" width="16" height="10.5" rx="2"></rect>
+                <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+              </svg>
+              <input class="input input--with-toggle" id="reg-password" name="password" type="password" placeholder="至少 6 位，区分大小写" autocomplete="new-password" required maxlength="20" aria-describedby="reg-password-hint reg-strength-label reg-password-error">
+              <button class="pw-toggle" type="button" data-password-toggle="reg-password" aria-label="显示密码" aria-pressed="false" title="显示密码">
+                <svg class="pw-toggle__icon pw-toggle__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="pw-toggle__icon pw-toggle__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12S6 5.5 12 5.5c1.5 0 2.9.4 4.2 1"></path>
+                  <path d="M21.5 12S18 18.5 12 18.5c-1.5 0-2.9-.4-4.2-1"></path>
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+                  <path d="M3 3l18 18"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="password-strength" id="reg-strength" data-level="0">
+              <div class="password-strength__bars" aria-hidden="true">
+                <span class="password-strength__bar"></span>
+                <span class="password-strength__bar"></span>
+                <span class="password-strength__bar"></span>
+                <span class="password-strength__bar"></span>
+              </div>
+              <p class="password-strength__label" id="reg-strength-label" role="status">密码强度：—</p>
+            </div>
+            <p class="field__error" id="reg-password-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="reg-confirm">确认密码</label>
+            </div>
+            <div class="field__control">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 10 4.1-1.6 7-5.6 7-10V6l-7-3Z"></path>
+                <path d="m9 12 2.1 2.1L15.2 10"></path>
+              </svg>
+              <input class="input input--with-toggle" id="reg-confirm" name="confirmPassword" type="password" placeholder="请再次输入密码" autocomplete="new-password" required maxlength="20" aria-describedby="reg-confirm-error">
+              <button class="pw-toggle" type="button" data-password-toggle="reg-confirm" aria-label="显示密码" aria-pressed="false" title="显示密码">
+                <svg class="pw-toggle__icon pw-toggle__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="pw-toggle__icon pw-toggle__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12S6 5.5 12 5.5c1.5 0 2.9.4 4.2 1"></path>
+                  <path d="M21.5 12S18 18.5 12 18.5c-1.5 0-2.9-.4-4.2-1"></path>
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+                  <path d="M3 3l18 18"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="field__error" id="reg-confirm-error" role="alert" hidden></p>
+          </div>
+
+          <button class="btn btn--primary btn--block auth-submit" id="register-submit" type="submit" data-state="idle">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <svg class="btn__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 12.5 4.2 4.2L19 6.8"></path>
+            </svg>
+            <span class="btn__label">创建账号</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </button>
+        </form>
+
+        <p class="auth-alt">已经有账号了？<a class="link" href="login.html">直接登录</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 书循环 BookLoop · 校园二手教材循环平台</p>
+      <p>前端课程演示 · 数据仅保存在当前浏览器</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

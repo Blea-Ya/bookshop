@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#010102">
+  <meta name="description" content="书循环 BookLoop · 个人中心：我的在售、我的收藏、成交记录、个人信息。">
+  <title>个人中心 · 书循环 BookLoop</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body data-page="profile">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header home-header" id="profile-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo.svg" width="28" height="28" alt="">
+        <span class="brand__name">书循环</span>
+        <span class="brand__en" aria-hidden="true">BookLoop</span>
+      </a>
+      <nav class="home-nav" id="profile-nav-site" aria-label="主导航">
+        <a class="home-nav__link" href="index.html">首页</a>
+        <a class="home-nav__link" href="index.html#books">在售推荐</a>
+        <a class="home-nav__link" href="profile.html" aria-current="page">个人中心</a>
+      </nav>
+      <div class="home-account" id="profile-account">
+        <a class="home-account__login" href="login.html">登录</a>
+        <a class="btn btn--primary home-account__register" href="register.html">注册</a>
+      </div>
+      <button class="home-menu-toggle" id="profile-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="profile-nav-site">
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="profile-main" id="main" tabindex="-1">
+    <div class="profile-container">
+      <!-- 未登录 -->
+      <section class="profile-gate" id="profile-gate" aria-labelledby="profile-gate-title" hidden>
+        <span class="profile-gate__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </span>
+        <p class="eyebrow">个人中心</p>
+        <h1 id="profile-gate-title">登录后查看你的个人中心</h1>
+        <p>登录后可以管理在售教材、收藏、成交记录，并维护个人信息（姓名、性别、头像和联系方式）。</p>
+        <div class="profile-gate__actions">
+          <a class="btn btn--primary" href="login.html">去登录</a>
+          <a class="btn btn--secondary" href="register.html">注册新账号</a>
+        </div>
+      </section>
+
+      <!-- 登录后的个人中心 -->
+      <div id="profile-app" hidden>
+        <header class="profile-hero">
+          <div class="profile-hero__identity">
+            <span class="profile-avatar profile-avatar--hero" id="profile-hero-avatar" aria-hidden="true">书</span>
+            <div class="profile-hero__copy">
+              <p class="eyebrow">个人中心</p>
+              <h1 id="profile-hero-name">同学</h1>
+              <p class="profile-hero__handle"><span id="profile-hero-username">@user</span><span class="profile-role" id="profile-hero-role">普通用户</span></p>
+            </div>
+          </div>
+          <div class="profile-stats" aria-label="个人数据概览">
+            <div class="profile-stat"><strong id="profile-stat-selling">0</strong><span>我的在售</span></div>
+            <div class="profile-stat"><strong id="profile-stat-favorites">0</strong><span>我的收藏</span></div>
+            <div class="profile-stat"><strong id="profile-stat-orders">0</strong><span>成交记录</span></div>
+          </div>
+        </header>
+
+        <div class="profile-layout">
+          <!-- 左侧菜单 -->
+          <aside class="profile-sidebar">
+            <nav class="profile-nav" role="tablist" aria-label="个人中心导航" aria-orientation="vertical">
+              <button class="profile-nav__item" id="profile-tab-selling" type="button" role="tab" aria-selected="true" aria-controls="profile-panel-selling" data-profile-tab="selling">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"></path><path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H20"></path></svg>
+                <span>我的在售</span>
+                <span class="profile-nav__count" id="profile-nav-selling-count">0</span>
+              </button>
+              <button class="profile-nav__item" id="profile-tab-favorites" type="button" role="tab" aria-selected="false" aria-controls="profile-panel-favorites" data-profile-tab="favorites" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11a1.5 1.5 0 0 1 1.5 1.5V21l-7-4-7 4V5.5A1.5 1.5 0 0 1 6.5 4Z"></path></svg>
+                <span>我的收藏</span>
+                <span class="profile-nav__count" id="profile-nav-favorites-count">0</span>
+              </button>
+              <button class="profile-nav__item" id="profile-tab-orders" type="button" role="tab" aria-selected="false" aria-controls="profile-panel-orders" data-profile-tab="orders" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"></path><path d="M9 8h6M9 12h6"></path></svg>
+                <span>成交记录</span>
+                <span class="profile-nav__count" id="profile-nav-orders-count">0</span>
+              </button>
+              <button class="profile-nav__item" id="profile-tab-info" type="button" role="tab" aria-selected="false" aria-controls="profile-panel-info" data-profile-tab="info" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+                <span>个人信息</span>
+              </button>
+            </nav>
+           
+          </aside>
+
+          <!-- 右侧内容面板 -->
+          <div class="profile-panels">
+            <section class="profile-panel" id="profile-panel-selling" role="tabpanel" data-profile-panel="selling" aria-labelledby="profile-tab-selling" tabindex="0">
+              <header class="profile-panel__head">
+                <div>
+                  <p class="eyebrow">在售管理</p>
+                  <h2>我的在售</h2>
+                </div>
+                <a class="btn btn--secondary profile-panel__action" href="publish.html">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                  发布新教材
+                </a>
+              </header>
+              <div class="profile-list" id="profile-selling-list"></div>
+              <p class="profile-page-summary" id="profile-selling-summary" role="status" aria-live="polite" hidden></p>
+              <nav class="shelf-pagination profile-pagination" id="profile-selling-pagination" aria-label="我的在售分页" hidden></nav>
+            </section>
+
+            <section class="profile-panel" id="profile-panel-favorites" role="tabpanel" data-profile-panel="favorites" aria-labelledby="profile-tab-favorites" tabindex="0" hidden>
+              <header class="profile-panel__head">
+                <div>
+                  <p class="eyebrow">想买的书</p>
+                  <h2>我的收藏</h2>
+                </div>
+                <a class="btn btn--secondary profile-panel__action" href="index.html#books">继续逛逛</a>
+              </header>
+              <p class="profile-panel__lead">在教材详情页点击「收藏」，教材就会出现在这里，刷新或重新登录后仍然保留。</p>
+              <div class="profile-list" id="profile-favorites-list"></div>
+            </section>
+
+            <section class="profile-panel" id="profile-panel-orders" role="tabpanel" data-profile-panel="orders" aria-labelledby="profile-tab-orders" tabindex="0" hidden>
+              <header class="profile-panel__head">
+                <div>
+                  <p class="eyebrow">交易记录</p>
+                  <h2>成交记录</h2>
+                </div>
+              </header>
+              <p class="profile-panel__lead">包含当前账号作为买家买入、或作为卖家卖出的演示成交订单，按成交时间从新到旧排列。只统计有效成交，自己购买自己的订单不会计入。</p>
+              <div class="profile-list" id="profile-orders-list"></div>
+            </section>
+
+            <section class="profile-panel" id="profile-panel-info" role="tabpanel" data-profile-panel="info" aria-labelledby="profile-tab-info" tabindex="0" hidden>
+              <header class="profile-panel__head">
+                <div>
+                  <p class="eyebrow">账号资料</p>
+                  <h2>个人信息</h2>
+                </div>
+              </header>
+              <p class="profile-panel__lead">维护姓名、性别、头像与联系方式。保存后会自动更新当前账号的昵称与个人信息。</p>
+              <form class="profile-form" id="profile-info-form" novalidate>
+                <div class="profile-avatar-editor">
+                  <span class="profile-avatar profile-avatar--editor" id="profile-avatar-preview" aria-hidden="true">书</span>
+                  <div class="profile-avatar-editor__actions">
+                    <label class="btn btn--secondary profile-upload" for="profile-avatar-input">
+                      更换头像
+                      <input class="sr-only" id="profile-avatar-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                    </label>
+                    <button class="link-button" id="profile-avatar-clear" type="button" hidden>恢复默认头像</button>
+                  </div>
+                  <p class="profile-avatar-editor__hint" id="profile-avatar-hint">支持 JPG / PNG / WEBP 图片，选择后会压缩保存在当前浏览器。</p>
+                  <p class="profile-avatar-editor__feedback" id="profile-avatar-feedback" role="status" aria-live="polite"></p>
+                </div>
+                <div class="profile-form__grid">
+                  <div class="profile-field">
+                    <label class="profile-label" for="profile-name">姓名 <span class="profile-required" aria-hidden="true">*</span></label>
+                    <input class="profile-input" id="profile-name" name="name" type="text" maxlength="20" autocomplete="name" placeholder="请输入姓名" aria-describedby="profile-name-error">
+                    <p class="profile-error" id="profile-name-error" role="alert" hidden></p>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label" for="profile-gender">性别</label>
+                    <span class="profile-select-wrap">
+                      <select class="profile-input profile-select" id="profile-gender" name="gender">
+                        <option value="">未设置</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                        <option value="other">其他</option>
+                        <option value="private">不愿透露</option>
+                      </select>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </span>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label" for="profile-contact">联系方式</label>
+                    <input class="profile-input" id="profile-contact" name="contact" type="text" maxlength="40" autocomplete="off" placeholder="微信号或其他联系方式" aria-describedby="profile-contact-error">
+                    <p class="profile-error" id="profile-contact-error" role="alert" hidden></p>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label" for="profile-email">邮箱</label>
+                    <input class="profile-input" id="profile-email" name="email" type="email" maxlength="60" autocomplete="email" placeholder="name@example.com" aria-describedby="profile-email-error">
+                    <p class="profile-error" id="profile-email-error" role="alert" hidden></p>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label" for="profile-phone">手机号</label>
+                    <input class="profile-input" id="profile-phone" name="phone" type="tel" maxlength="11" inputmode="numeric" autocomplete="tel" placeholder="11 位手机号" aria-describedby="profile-phone-error">
+                    <p class="profile-error" id="profile-phone-error" role="alert" hidden></p>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label" for="profile-username">登录账号</label>
+                    <input class="profile-input" id="profile-username" name="username" type="text" readonly>
+                    <p class="profile-hint">登录账号不可修改</p>
+                  </div>
+                </div>
+                <div class="profile-form__foot">
+                  <p class="profile-status" id="profile-info-status" role="status" aria-live="polite" hidden></p>
+                  <button class="btn btn--primary profile-save" id="profile-save" type="submit">保存个人信息</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer home-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 书循环 BookLoop · 校园二手教材循环平台</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="profile-toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#010102">
+  <meta name="description" content="书循环 BookLoop · 发布闲置教材。登录账号发布后即成为该教材的卖家；种子教材卖家固定为 Blea。">
+  <title>发布闲置教材 · 书循环 BookLoop</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/publish.css">
+</head>
+<body data-page="publish">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header home-header" id="publish-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo.svg" width="28" height="28" alt="">
+        <span class="brand__name">书循环</span>
+        <span class="brand__en" aria-hidden="true">BookLoop</span>
+      </a>
+      <nav class="home-nav" id="publish-nav" aria-label="主导航">
+        <a class="home-nav__link" href="index.html">首页</a>
+        <a class="home-nav__link" href="index.html#books">在售推荐</a>
+        <a class="home-nav__link" href="profile.html">个人中心</a>
+      </nav>
+      <div class="home-account" id="publish-account">
+        <a class="home-account__login" href="login.html">登录</a>
+        <a class="btn btn--primary home-account__register" href="register.html">注册</a>
+      </div>
+      <button class="home-menu-toggle" id="publish-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="publish-nav">
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="publish-main" id="main" tabindex="-1">
+    <div class="publish-container">
+      <nav class="publish-breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        <span aria-current="page">发布闲置教材</span>
+      </nav>
+
+      <header class="publish-heading">
+        <h1>发布闲置教材</h1>
+       
+      </header>
+
+      <!-- 未登录：需要先登录 / 注册 -->
+      <section class="publish-gate" id="publish-gate" aria-labelledby="publish-gate-title" hidden>
+        <span class="publish-gate__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+          </svg>
+        </span>
+        <h2 id="publish-gate-title">登录后才能发布闲置教材</h2>
+        <p>上架教材需要绑定卖家身份。请先登录；没有账号可以免费注册一个。</p>
+        <div class="publish-gate__actions">
+          <a class="btn btn--primary" href="login.html">去登录</a>
+          <a class="btn btn--secondary" href="register.html">注册新账号</a>
+        </div>
+      </section>
+
+      <!-- 已登录：发布表单 -->
+      <div class="publish-layout" id="publish-content" hidden>
+        <form class="publish-form-card" id="publish-form" novalidate>
+          <section class="publish-section" aria-labelledby="publish-basic-title">
+            <div class="publish-section__head">
+              <span class="publish-step" aria-hidden="true">01</span>
+              <div>
+                <h2 id="publish-basic-title">教材信息</h2>
+                
+              </div>
+            </div>
+            <div class="publish-fields">
+              <div class="form-field form-field--wide">
+                <label class="form-label" for="publish-title">书名 <span class="form-required" aria-hidden="true">*</span></label>
+                <input class="form-input" id="publish-title" name="title" type="text" maxlength="40" autocomplete="off" placeholder="例如：数据结构（C语言版）" aria-describedby="publish-title-error">
+                <p class="form-error" id="publish-title-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-author">作者 <span class="form-optional">选填，未填显示“佚名”</span></label>
+                <input class="form-input" id="publish-author" name="author" type="text" maxlength="30" autocomplete="off" placeholder="例如：严蔚敏、吴伟民" aria-describedby="publish-author-error">
+                <p class="form-error" id="publish-author-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-contact">联系方式 <span class="form-required" aria-hidden="true">*</span></label>
+                <input class="form-input" id="publish-contact" name="contact" type="text" maxlength="40" autocomplete="off" placeholder="微信号或手机号" aria-describedby="publish-contact-error publish-contact-hint">
+                
+                <p class="form-error" id="publish-contact-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="publish-section" aria-labelledby="publish-course-title">
+            <div class="publish-section__head">
+              <span class="publish-step" aria-hidden="true">02</span>
+              <div>
+                <h2 id="publish-course-title">所属课程</h2>
+               
+              </div>
+            </div>
+            <div class="publish-fields publish-fields--course">
+              <div class="form-field">
+                <label class="form-label" for="publish-college">学院 <span class="form-required" aria-hidden="true">*</span></label>
+                <span class="publish-select-wrap">
+                  <select class="form-select" id="publish-college" name="college"><option value="">请选择学院</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+                <p class="form-error" id="publish-college-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-major">专业 <span class="form-required" aria-hidden="true">*</span></label>
+                <span class="publish-select-wrap">
+                  <select class="form-select" id="publish-major" name="major" disabled><option value="">先选择学院</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+                <p class="form-error" id="publish-major-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-grade">年级 <span class="form-required" aria-hidden="true">*</span></label>
+                <span class="publish-select-wrap">
+                  <select class="form-select" id="publish-grade" name="grade" disabled><option value="">先选择专业</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+                <p class="form-error" id="publish-grade-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-course">课程 <span class="form-required" aria-hidden="true">*</span></label>
+                <span class="publish-select-wrap">
+                  <select class="form-select" id="publish-course" name="course" disabled><option value="">先选择年级</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+                <p class="form-error" id="publish-course-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="publish-section" aria-labelledby="publish-sale-title">
+            <div class="publish-section__head">
+              <span class="publish-step" aria-hidden="true">03</span>
+              <div>
+                <h2 id="publish-sale-title">成色与价格</h2>
+           
+              </div>
+            </div>
+            <div class="publish-fields">
+              <div class="form-field">
+                <label class="form-label" for="publish-category">课程类型 <span class="form-required" aria-hidden="true">*</span></label>
+                <span class="publish-select-wrap">
+                  <select class="form-select" id="publish-category" name="category"><option value="">请选择课程类型</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+                <p class="form-error" id="publish-category-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-condition">成色 <span class="form-required" aria-hidden="true">*</span></label>
+                <span class="publish-select-wrap">
+                  <select class="form-select" id="publish-condition" name="condition"><option value="">请选择成色</option></select>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </span>
+                <p class="form-error" id="publish-condition-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-original-price">原价（元） <span class="form-required" aria-hidden="true">*</span></label>
+                <div class="publish-price-input"><span aria-hidden="true">¥</span><input class="form-input" id="publish-original-price" name="originalPrice" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="例如：45.00" aria-describedby="publish-original-price-error"></div>
+                <p class="form-error" id="publish-original-price-error" role="alert" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="publish-price">售价（元） <span class="form-required" aria-hidden="true">*</span></label>
+                <div class="publish-price-input"><span aria-hidden="true">¥</span><input class="form-input" id="publish-price" name="price" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="例如：18.50" aria-describedby="publish-price-error publish-discount-preview"></div>
+                
+                <p class="form-error" id="publish-price-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <div class="publish-submit">
+            <div class="publish-submit__copy">
+              <p class="publish-status" id="publish-status" role="status" aria-live="polite" hidden></p>
+            </div>
+            <button class="btn btn--primary publish-submit__button" id="publish-submit" type="submit">立即发布</button>
+          </div>
+        </form>
+
+        <aside class="publish-aside" aria-label="卖家与发布说明">
+          <section class="publish-aside__card publish-seller-preview">
+            <p class="eyebrow">本次卖家</p>
+            <div class="publish-seller">
+              <span class="publish-seller__avatar" id="publish-seller-avatar" aria-hidden="true">B</span>
+              <div class="publish-seller__info">
+                <p class="publish-seller__name" id="publish-seller-name">—</p>
+                <p class="publish-seller__handle" id="publish-seller-handle">@—</p>
+              </div>
+            </div>
+           
+          </section>
+          <section class="publish-aside__card">
+            <h2>发布小贴士</h2>
+            <ul class="publish-tips">
+              <li>成色和价格写清楚，买家更容易下单。</li>
+              <li>联系方式会在买家完成演示支付后显示。</li>
+              <li>新上架教材先使用默认插画封面，等待你后续上传实拍书封。</li>
+              <li>原价、售价、成色、折扣都会显示在详情页。</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer home-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 书循环 BookLoop · 校园二手教材循环平台</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="publish-toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/publish.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#010102">
+  <meta name="description" content="书循环 BookLoop · 校园二手教材循环平台。搜索在售教材，按学院找到同专业的课本，也把读完的书交给下一位同学。">
+  <title>书循环 BookLoop · 校园二手教材循环平台</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/books.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/list.css">
+  <link rel="stylesheet" href="css/home-filter.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ==================== 顶栏：品牌 / 主导航 / 账户区 ==================== -->
+  <header class="site-header home-header" id="home-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="assets/logo.svg" width="28" height="28" alt="">
+        <span class="brand__name">书循环</span>
+        <span class="brand__en" aria-hidden="true">BookLoop</span>
+      </a>
+
+      <nav class="home-nav" id="home-nav" aria-label="主导航">
+        <a class="home-nav__link" href="index.html" aria-current="page">首页</a>
+        <a class="home-nav__link" href="#books">在售推荐</a>
+        <a class="home-nav__link" href="profile.html">个人中心</a>
+      </nav>
+
+      <!-- 账户区由 js/home.js 按 localStorage 中的登录会话渲染；以下是未登录时的默认内容 -->
+      <div class="home-account" id="home-account">
+        <a class="home-account__login" href="login.html">登录</a>
+        <a class="btn btn--primary home-account__register" href="register.html">注册</a>
+      </div>
+
+      <button class="home-menu-toggle" id="home-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="home-nav">
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="home-menu-toggle__icon home-menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="home-main" id="main" tabindex="-1">
+    <!-- ==================== Hero：标题 / 搜索框 / 热门搜索 / 平台数据 ==================== -->
+    <section class="home-hero" aria-labelledby="home-hero-title">
+      <div class="home-hero__inner">
+        <p class="eyebrow home-hero__eyebrow">
+         
+  
+        </p>
+
+        <form class="home-search" id="home-search" role="search" aria-label="搜索在售教材">
+          <svg class="home-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.4-3.4"></path>
+          </svg>
+          <label class="sr-only" for="home-search-input">搜索书名、课程或作者</label>
+          <input class="home-search__input" id="home-search-input" name="q" type="search" placeholder="搜索书名、课程或作者" autocomplete="off" maxlength="40">
+          <button class="btn btn--primary home-search__submit" type="submit">
+            <span>搜索</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </button>
+        </form>
+
+        <div class="home-hero__hot" aria-label="热门搜索">
+          <span class="home-hot-label">热门搜索</span>
+          <button class="home-hot-term" type="button" data-hot-query="数据结构">数据结构</button>
+          <button class="home-hot-term" type="button" data-hot-query="考研英语">考研英语</button>
+          <button class="home-hot-term" type="button" data-hot-query="高等数学">高等数学</button>
+          <button class="home-hot-term" type="button" data-hot-query="活着">活着</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 在售推荐：分类页签 + 搜索 / 学院组合筛选 ==================== -->
+    <section class="home-section home-books" id="books" aria-labelledby="books-title">
+      <div class="home-section__head">
+        <div class="home-section__heading-group">
+          <h2 class="home-section__title" id="books-title">在售教材</h2>
+        </div>
+      </div>
+
+      <!-- 筛选模块：点击「筛选」在首页内展开，不跳转其他页面 -->
+      <div class="home-filter" id="home-filter">
+        <div class="shelf-toolbar home-filter__bar">
+          <button class="home-filter-toggle" id="home-filter-toggle" type="button" aria-expanded="false" aria-controls="home-filter-panel">
+            <svg class="home-filter-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4"></path>
+            </svg>
+            <span>筛选</span>
+            <span class="home-filter-toggle__count" id="home-filter-count" hidden>0</span>
+            <svg class="home-filter-toggle__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <p class="shelf-summary" id="shelf-summary" role="status" aria-live="polite"></p>
+          <div class="home-sort">
+            <label class="home-sort__label" for="home-sort-select">排序</label>
+            <span class="home-sort__control">
+              <select class="home-sort__select" id="home-sort-select">
+                <option value="default">综合推荐</option>
+                <option value="price-asc">价格：从低到高</option>
+                <option value="price-desc">价格：从高到低</option>
+                <option value="time-desc">上架时间：最新优先</option>
+                <option value="time-asc">上架时间：最早优先</option>
+              </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- 首页内联筛选面板（默认收起，点「筛选」展开） -->
+        <div class="home-filter__panel" id="home-filter-panel" hidden>
+          <div class="home-filter__head">
+            <div class="home-filter__heading">
+              <h3 class="home-filter__title">筛选教材</h3>
+            
+            </div>
+            <button class="link-button" id="home-filter-reset" type="button">清空筛选</button>
+          </div>
+          <div class="home-filter__grid">
+            <div class="home-filter__col">
+              <form class="filter-group filter-search home-filter__search" id="home-filter-search-form" role="search" aria-label="筛选在售教材">
+                <label class="filter-label" for="home-filter-keyword">关键词</label>
+                <div class="filter-search__box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.4-3.4"></path>
+                  </svg>
+                  <input class="filter-search__input" id="home-filter-keyword" type="search" placeholder="书名 / 作者 / 课程" autocomplete="off" maxlength="40">
+                  <button class="filter-search__submit" type="submit" aria-label="应用关键词筛选" title="筛选">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+              <div class="filter-group home-cascade">
+                <div class="filter-group__head">
+                  <h4 class="filter-group__title">所属课程</h4>
+                  <span class="filter-group__hint">学院 → 专业 → 年级 → 课程</span>
+                </div>
+                <div class="home-filter__selects home-cascade__grid">
+                  <div class="home-cascade__field">
+                    <span class="home-cascade__label" id="home-college-label">学院</span>
+                    <div class="college-select" id="home-college-dropdown">
+                      <button class="college-select__trigger" id="home-college-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-college-listbox" aria-labelledby="home-college-label home-college-value">
+                        <span class="college-select__value" id="home-college-value">全部学院</span>
+                        <svg class="college-select__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                      </button>
+                      <div class="college-select__list" id="home-college-listbox" role="listbox" aria-labelledby="home-college-label" hidden></div>
+                    </div>
+                  </div>
+                  <div class="home-cascade__field">
+                    <label class="home-cascade__label" for="home-major-select">专业</label>
+                    <span class="home-cascade__native">
+                      <select class="home-cascade__select" id="home-major-select" aria-label="专业" disabled>
+                        <option value="">请先选择学院</option>
+                      </select>
+                      <svg class="home-cascade__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </span>
+                  </div>
+                  <div class="home-cascade__field">
+                    <label class="home-cascade__label" for="home-grade-select">年级</label>
+                    <span class="home-cascade__native">
+                      <select class="home-cascade__select" id="home-grade-select" aria-label="年级" disabled>
+                        <option value="">请先选择专业</option>
+                      </select>
+                      <svg class="home-cascade__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </span>
+                  </div>
+                  <div class="home-cascade__field">
+                    <label class="home-cascade__label" for="home-course-select">课程</label>
+                    <span class="home-cascade__native">
+                      <select class="home-cascade__select" id="home-course-select" aria-label="课程" disabled>
+                        <option value="">请先选择年级</option>
+                      </select>
+                      <svg class="home-cascade__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="home-filter__col">
+              <div class="filter-group">
+                <div class="filter-group__head">
+                  <h4 class="filter-group__title">课程类型</h4>
+                </div>
+                <div class="filter-pills" id="home-filter-categories" role="group" aria-label="课程类型"></div>
+              </div>
+              <div class="filter-group">
+                <div class="filter-group__head">
+                  <h4 class="filter-group__title">成色</h4>
+                </div>
+                <div class="filter-pills filter-pills--conditions" id="home-filter-conditions" role="group" aria-label="成色"></div>
+              </div>
+            </div>
+            <div class="home-filter__col">
+              <div class="filter-group">
+                <div class="filter-group__head">
+                  <h4 class="filter-group__title">价格区间</h4>
+                  <span class="filter-group__hint">按售价</span>
+                </div>
+                <div class="filter-price-inputs">
+                  <label class="filter-price-field" for="home-filter-min-price">
+                    <span>最低价</span>
+                    <span class="filter-price-wrap"><span aria-hidden="true">¥</span><input id="home-filter-min-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="不限"></span>
+                  </label>
+                  <span class="filter-price-sep" aria-hidden="true">—</span>
+                  <label class="filter-price-field" for="home-filter-max-price">
+                    <span>最高价</span>
+                    <span class="filter-price-wrap"><span aria-hidden="true">¥</span><input id="home-filter-max-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="不限"></span>
+                  </label>
+                </div>
+                <p class="filter-price-error" id="home-filter-price-error" role="alert" hidden></p>
+                <div class="filter-price-presets" id="home-filter-price-presets" role="group" aria-label="常用价格区间">
+                  <button class="filter-price-preset" type="button" data-price-range="all" aria-pressed="true">不限</button>
+                  <button class="filter-price-preset" type="button" data-price-range="under20" aria-pressed="false">20 元以下</button>
+                  <button class="filter-price-preset" type="button" data-price-range="20-30" aria-pressed="false">20–30 元</button>
+                  <button class="filter-price-preset" type="button" data-price-range="30-40" aria-pressed="false">30–40 元</button>
+                  <button class="filter-price-preset" type="button" data-price-range="over40" aria-pressed="false">40 元以上</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 当前生效的筛选标签，由 JS 渲染 -->
+      <div class="shelf-filters" id="shelf-filters" aria-label="当前筛选条件" hidden></div>
+
+      <!-- 书籍卡片由 js/home.js 读取 js/data.js 的数组后渲染 -->
+      <div class="book-grid" id="book-grid"></div>
+      <noscript><p class="shelf-summary">请启用 JavaScript 查看在售教材。</p></noscript>
+
+      <!-- 分页：每页 6 本，筛选结果超过一页时由 js/home.js 渲染页码 / 上一页 / 下一页 -->
+      <nav class="shelf-pagination" id="shelf-pagination" aria-label="在售教材分页" hidden></nav>
+
+      <!-- 无匹配结果时的空状态 + 清空筛选按钮 -->
+      <div class="shelf-empty" id="shelf-empty" hidden>
+        <span class="shelf-empty__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.4-3.4"></path>
+          </svg>
+        </span>
+        <h3 class="shelf-empty__title">没有找到匹配的在售教材</h3>
+        <p class="shelf-empty__text">换个关键词，或清空筛选条件再试试。</p>
+        <button class="btn btn--primary" id="shelf-empty-clear" type="button">清空筛选</button>
+      </div>
+    </section>
+
+   
+    <!-- ==================== 发布闲置 CTA ==================== -->
+    <section class="home-cta-section" aria-labelledby="home-cta-title">
+      <div class="home-cta__panel">
+        <div class="home-cta__copy">
+          <h2 class="home-cta__title" id="home-cta-title">选择  你的闲置书籍并出售</h2>
+        </div>
+        <button class="btn btn--primary home-cta__action" id="home-cta-action" type="button">
+          <span id="home-cta-label">登录后发布教材</span>
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m13 6 6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer home-footer">
+    <div class="site-footer__inner">
+      <p>© 2026 书循环 BookLoop · 校园二手教材循环平台</p>
+      
+    </div>
+  </footer>
+
+  <!-- 轻量提示（Demo 阶段：未接入的页面 / 退出登录等） -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/book-card.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
