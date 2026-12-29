@@ -1,0 +1,992 @@
+/* ==========================================================================
+   书循环 BookLoop · 演示微信支付收银台 pay.html
+   --------------------------------------------------------------------------
+   说明：这里刻意使用微信支付风格的浅色界面（绿色 #07c160），与主站 Linear
+   深色体系区分开，表示“离开了书循环、进入收银台”。这只是前端课程演示，
+   不会真实扣款，也不代表腾讯 / 微信官方。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --pay-green: #07c160;
+  --pay-green-hover: #06ad56;
+  --pay-green-active: #059b4c;
+  --pay-green-deep: #067a3d;
+  --pay-green-soft: #eaf9f0;
+  --pay-green-line: #bfe8ce;
+  --pay-bg: #f2f3f5;
+  --pay-card: #ffffff;
+  --pay-ink: #111827;
+  --pay-ink-soft: #374151;
+  --pay-muted: #6b7280;
+  --pay-faint: #9ca3af;
+  --pay-line: #e8eaed;
+  --pay-shadow: 0 18px 48px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+html {
+  color-scheme: light;
+  background-color: var(--pay-bg);
+}
+
+body[data-page="pay"] {
+  min-height: 100vh;
+  background-color: var(--pay-bg);
+  color: var(--pay-ink);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body[data-page="pay"] .skip-link {
+  border-color: #d1d5db;
+  background-color: #ffffff;
+  color: #111827;
+}
+
+body.has-contact-modal {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   1. Page frame & top bar
+   -------------------------------------------------------------------------- */
+.pay-page {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 16px;
+}
+
+.pay-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 4px;
+}
+
+.pay-topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border-radius: var(--radius-md);
+  color: var(--pay-ink);
+  text-decoration: none;
+}
+
+.pay-topbar__mark {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.pay-topbar__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pay-topbar__name {
+  color: var(--pay-ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.pay-topbar__badge {
+  padding: 2px 8px;
+  border: 1px solid var(--pay-green-line);
+  border-radius: var(--radius-pill);
+  background-color: var(--pay-green-soft);
+  color: var(--pay-green-deep);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pay-topbar__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pay-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pay-topbar__hint svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Cashier card & order heading
+   -------------------------------------------------------------------------- */
+.pay-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 10px auto 24px;
+  padding: 30px 32px 24px;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: 24px;
+  background-color: var(--pay-card);
+  box-shadow: var(--pay-shadow);
+}
+
+.pay-card:focus {
+  outline: none;
+}
+
+.pay-heading {
+  text-align: center;
+}
+
+.pay-heading__eyebrow {
+  margin: 0;
+  color: var(--pay-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+}
+
+.pay-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  margin: 10px 0 0;
+  color: var(--pay-ink);
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+.pay-amount__symbol {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+#pay-amount {
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--pay-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.pay-status__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--pay-green);
+  animation: pay-status-pulse 1.8s ease-in-out infinite;
+}
+
+#pay-content.is-paid .pay-status {
+  color: var(--pay-green-deep);
+  font-weight: 500;
+}
+
+#pay-content.is-paid .pay-status__dot {
+  animation: none;
+}
+
+#pay-content.is-paid .pay-scan-title {
+  color: var(--pay-faint);
+}
+
+#pay-content.is-paid .pay-qr-frame {
+  opacity: 0.32;
+  filter: grayscale(1);
+}
+
+/* --------------------------------------------------------------------------
+   3. Order summary
+   -------------------------------------------------------------------------- */
+.pay-order {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 0 2px;
+}
+
+.pay-order__cover {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 75px;
+  border: 1px solid var(--pay-line);
+  border-radius: 4px;
+  background-color: #f3f4f6;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.pay-order__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pay-order__merchant {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  color: var(--pay-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pay-order__tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: #f3f4f6;
+  color: var(--pay-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.pay-order__title {
+  margin: 5px 0 0;
+  color: var(--pay-ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.1px;
+  overflow-wrap: anywhere;
+}
+
+.pay-order__meta {
+  margin: 3px 0 0;
+  color: var(--pay-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pay-rule {
+  height: 1px;
+  margin-top: 22px;
+  background-color: var(--pay-line);
+}
+
+/* --------------------------------------------------------------------------
+   4. QR code section
+   -------------------------------------------------------------------------- */
+.pay-scan-title {
+  margin: 22px 0 0;
+  color: var(--pay-ink-soft);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pay-scan-title__wechat {
+  margin: 0 2px;
+  color: var(--pay-green);
+  font-weight: 600;
+}
+
+.pay-qr-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 222px;
+  height: 222px;
+  margin: 14px auto 0;
+  padding: 10px;
+  border: 1px solid var(--pay-line);
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.pay-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.pay-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pay-order-number {
+  margin: 12px 0 0;
+  color: var(--pay-faint);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pay-order-number__value {
+  color: var(--pay-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Demo notice & actions
+   -------------------------------------------------------------------------- */
+.pay-demo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 10px 12px;
+  border: 1px solid var(--pay-green-line);
+  border-radius: 10px;
+  background-color: var(--pay-green-soft);
+  color: #22633d;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.pay-demo-note__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--pay-green-deep);
+}
+
+.pay-demo-note p {
+  margin: 0;
+}
+
+.pay-demo-note strong {
+  color: var(--pay-green-deep);
+  font-weight: 600;
+}
+
+.pay-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 18px;
+  border: 1px solid var(--pay-green);
+  border-radius: 10px;
+  background-color: var(--pay-green);
+  box-shadow: 0 2px 8px rgba(7, 193, 96, 0.24);
+  color: #ffffff;
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.pay-button:hover:not(:disabled) {
+  border-color: var(--pay-green-hover);
+  background-color: var(--pay-green-hover);
+  box-shadow: 0 4px 12px rgba(7, 193, 96, 0.28);
+}
+
+.pay-button:active:not(:disabled) {
+  border-color: var(--pay-green-active);
+  background-color: var(--pay-green-active);
+  transform: translateY(1px);
+}
+
+.pay-button:focus-visible {
+  outline: 2px solid var(--pay-green);
+  outline-offset: 3px;
+}
+
+.pay-button:disabled {
+  cursor: wait;
+  opacity: 0.82;
+}
+
+.pay-button__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.pay-button__spinner {
+  display: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.38);
+  border-top-color: #ffffff;
+  border-radius: var(--radius-full);
+  animation: pay-spin 0.7s linear infinite;
+}
+
+.pay-button.is-loading .pay-button__spinner {
+  display: inline-block;
+}
+
+.pay-button.is-loading .pay-button__icon {
+  display: none;
+}
+
+.pay-button.is-paid {
+  border-color: var(--pay-green-line);
+  background-color: var(--pay-green-soft);
+  box-shadow: none;
+  color: var(--pay-green-deep);
+}
+
+.pay-button.is-paid:hover:not(:disabled) {
+  border-color: #9edfba;
+  background-color: #dff5e8;
+  box-shadow: none;
+}
+
+.pay-button.is-paid:active:not(:disabled) {
+  border-color: #9edfba;
+  background-color: #d2f0df;
+}
+
+.pay-button.is-paid .pay-button__icon {
+  display: none;
+}
+
+.pay-button--link {
+  width: auto;
+  min-width: 180px;
+  margin-top: 22px;
+  padding: 0 24px;
+}
+
+.pay-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  color: var(--pay-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.pay-back svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.pay-back:hover {
+  background-color: #f3f4f6;
+  color: var(--pay-ink);
+}
+
+.pay-error {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 22px 0 8px;
+  text-align: center;
+}
+
+.pay-error__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border: 1px solid var(--pay-line);
+  border-radius: 16px;
+  background-color: #f9fafb;
+  color: var(--pay-faint);
+}
+
+.pay-error__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.pay-error__title {
+  margin: 0;
+  color: var(--pay-ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pay-error__text {
+  max-width: 300px;
+  margin: 8px 0 0;
+  color: var(--pay-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pay-footer {
+  width: 100%;
+  max-width: 640px;
+  margin-top: auto;
+  padding: 4px 8px 24px;
+  color: var(--pay-faint);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.pay-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Contact modal（支付成功后弹出）
+   -------------------------------------------------------------------------- */
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.contact-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 24, 39, 0.56);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: pay-fade-in 180ms ease both;
+}
+
+.contact-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 30px 28px 24px;
+  border-radius: 22px;
+  background-color: #ffffff;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.24);
+  color: var(--pay-ink);
+  text-align: center;
+  outline: none;
+  animation: pay-dialog-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.contact-modal__dialog:focus {
+  outline: none;
+}
+
+.contact-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--pay-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.contact-modal__close:hover {
+  background-color: #f3f4f6;
+  color: var(--pay-ink);
+}
+
+.contact-modal__close:focus-visible {
+  outline: 2px solid var(--pay-green);
+  outline-offset: 2px;
+}
+
+.contact-modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-top: 2px;
+  border: 1px solid var(--pay-green-line);
+  border-radius: var(--radius-full);
+  background-color: var(--pay-green-soft);
+  color: var(--pay-green);
+}
+
+.contact-modal__badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-modal__eyebrow {
+  margin: 12px 0 0;
+  color: var(--pay-green-deep);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+
+.contact-modal__title {
+  margin: 5px 0 0;
+  color: var(--pay-ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+}
+
+.contact-modal__desc {
+  margin: 8px 0 0;
+  color: var(--pay-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.contact-modal__desc strong {
+  color: var(--pay-ink);
+  font-weight: 600;
+}
+
+.contact-card {
+  margin: 18px 0 0;
+  padding: 14px;
+  border: 1px solid var(--pay-line);
+  border-radius: 16px;
+  background-color: #f9fafb;
+}
+
+.contact-card__qr {
+  display: block;
+  width: min(230px, 68vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 10px;
+  background-color: #ffffff;
+  object-fit: contain;
+}
+
+.contact-card__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.contact-card__name {
+  color: var(--pay-ink);
+  font-weight: 600;
+}
+
+.contact-card__hint {
+  color: var(--pay-muted);
+  font-size: 12px;
+}
+
+.contact-card--text {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 18px 20px;
+  background: #f9fafb;
+}
+
+.contact-card__text-label {
+  margin: 0;
+  color: var(--pay-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+}
+
+.contact-card__text-value {
+  margin: 0;
+  max-width: 100%;
+  color: var(--pay-ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.contact-card--text .contact-card__hint {
+  margin: 0;
+}
+
+.contact-modal__order {
+  margin: 12px 0 0;
+  color: var(--pay-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contact-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.contact-actions--single {
+  grid-template-columns: 1fr;
+}
+
+.contact-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.contact-action--secondary {
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: var(--pay-ink-soft);
+}
+
+.contact-action--secondary:hover {
+  border-color: var(--pay-faint);
+  background-color: #f9fafb;
+  color: var(--pay-ink);
+}
+
+.contact-action--primary {
+  border: 1px solid var(--pay-green);
+  background-color: var(--pay-green);
+  color: #ffffff;
+}
+
+.contact-action--primary:hover {
+  border-color: var(--pay-green-hover);
+  background-color: var(--pay-green-hover);
+}
+
+.contact-action:focus-visible {
+  outline: 2px solid var(--pay-green);
+  outline-offset: 2px;
+}
+
+.contact-modal__foot {
+  margin: 14px 0 0;
+  color: var(--pay-faint);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   7. Motion
+   -------------------------------------------------------------------------- */
+@keyframes pay-status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(7, 193, 96, 0.24);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(7, 193, 96, 0);
+  }
+}
+
+@keyframes pay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pay-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pay-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .pay-page {
+    padding: 0 12px;
+  }
+
+  .pay-topbar {
+    height: 56px;
+  }
+
+  .pay-topbar__name {
+    font-size: 16px;
+  }
+
+  .pay-topbar__hint {
+    font-size: 11px;
+  }
+
+  .pay-card {
+    margin-top: 6px;
+    padding: 26px 20px 22px;
+    border-radius: 20px;
+  }
+
+  #pay-amount {
+    font-size: 40px;
+  }
+
+  .pay-order {
+    gap: 12px;
+  }
+
+  .pay-order__cover {
+    width: 52px;
+    height: 70px;
+  }
+
+  .pay-order__title {
+    font-size: 15px;
+  }
+
+  .pay-qr-frame {
+    width: 206px;
+    height: 206px;
+    padding: 9px;
+  }
+
+  .pay-button {
+    min-height: 46px;
+    font-size: 14px;
+  }
+
+  .pay-footer {
+    padding-bottom: 20px;
+  }
+
+  .contact-modal {
+    padding: 12px;
+  }
+
+  .contact-modal__dialog {
+    padding: 26px 20px 20px;
+    border-radius: 20px;
+  }
+
+  .contact-modal__title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pay-topbar__hint {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .pay-topbar__hint svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .contact-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card__qr {
+    width: min(210px, 64vw);
+  }
+}

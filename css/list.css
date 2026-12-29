@@ -1,0 +1,855 @@
+/* ==========================================================================
+   书循环 BookLoop · 在售教材筛选列表 list.html
+   --------------------------------------------------------------------------
+   沿用首页的 Linear 深色体系（tokens.css / base.css / books.css / home.css），
+   这里只补充：页面标题、左侧筛选面板、结果工具栏、当前筛选标签和响应式折叠。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page shell & heading
+   -------------------------------------------------------------------------- */
+.list-main {
+  padding: 28px 0 0;
+  scroll-margin-top: 72px;
+}
+
+.list-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.list-heading {
+  padding: 2px 0 28px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: var(--color-ink-subtle);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+
+.breadcrumb a {
+  padding: 3px 2px;
+  border-radius: var(--radius-xs);
+  color: var(--color-ink-subtle);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--color-ink-tertiary);
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--color-ink-muted);
+}
+
+.list-heading__eyebrow {
+  margin: 26px 0 0;
+  color: var(--color-ink-subtle);
+}
+
+.list-heading__title {
+  margin: 12px 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.1px;
+  text-wrap: balance;
+}
+
+.list-heading__lead {
+  max-width: 780px;
+  margin: 12px 0 0;
+  color: var(--color-ink-subtle);
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0.1px;
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   2. Two-column layout & filter panel
+   -------------------------------------------------------------------------- */
+.list-layout {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.filter-panel {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  scrollbar-color: var(--color-hairline-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.filter-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filter-panel::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-hairline-strong);
+}
+
+.filter-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+.filter-panel__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+}
+
+.filter-group {
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.filter-group:last-child {
+  padding-bottom: 0;
+}
+
+.filter-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.filter-group__title {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.15px;
+}
+
+.filter-group__hint {
+  flex: none;
+  color: var(--color-ink-tertiary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.filter-label {
+  display: block;
+  color: var(--color-ink-subtle);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Keyword search
+   -------------------------------------------------------------------------- */
+.filter-search {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.filter-search__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.filter-search__box > svg {
+  position: absolute;
+  left: 10px;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+}
+
+.filter-search__input {
+  width: 100%;
+  height: 38px;
+  padding: 0 40px 0 32px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  outline: none;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.filter-search__input::placeholder {
+  color: var(--color-ink-tertiary);
+  opacity: 1;
+}
+
+.filter-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.filter-search__input:hover {
+  border-color: var(--color-hairline-tertiary);
+}
+
+.filter-search__input:focus {
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.32);
+}
+
+.filter-search__submit {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-ink-subtle);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.filter-search__submit svg {
+  width: 15px;
+  height: 15px;
+}
+
+.filter-search__submit:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   4. Cascading selects: college → major → grade → course
+   -------------------------------------------------------------------------- */
+.filter-selects {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.filter-select-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.filter-select {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0 30px 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.filter-select option {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.filter-select:hover:not(:disabled) {
+  border-color: var(--color-hairline-tertiary);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.32);
+}
+
+.filter-select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.filter-select-wrap > svg {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 13px;
+  height: 13px;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   5. Multi-select filter pills
+   -------------------------------------------------------------------------- */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-canvas);
+  color: var(--color-ink-subtle);
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.filter-pill[aria-pressed="true"] {
+  border-color: var(--color-primary-focus);
+  background-color: rgba(94, 106, 210, 0.17);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px rgba(94, 106, 210, 0.24);
+}
+
+.filter-pill__count {
+  color: var(--color-ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.filter-pill[aria-pressed="true"] .filter-pill__count {
+  color: var(--color-ink-muted);
+}
+
+/* Colored condition tags used as toggleable filter pills */
+.filter-pill--condition {
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 10px;
+  opacity: 0.68;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.filter-pill--condition:hover {
+  opacity: 0.94;
+}
+
+.filter-pill--condition[aria-pressed="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.filter-pill--condition .filter-pill__count {
+  color: inherit;
+  opacity: 0.62;
+}
+
+/* --------------------------------------------------------------------------
+   6. Price range
+   -------------------------------------------------------------------------- */
+.filter-price-inputs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.filter-price-field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--color-ink-tertiary);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.filter-price-wrap {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.filter-price-wrap > span {
+  flex: none;
+  color: var(--color-ink-subtle);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.filter-price-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0 0 4px;
+  border: 0;
+  outline: none;
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 1.4;
+  -moz-appearance: textfield;
+}
+
+.filter-price-wrap input::-webkit-outer-spin-button,
+.filter-price-wrap input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.filter-price-wrap input::placeholder {
+  color: var(--color-ink-tertiary);
+  opacity: 1;
+}
+
+.filter-price-wrap:hover {
+  border-color: var(--color-hairline-tertiary);
+}
+
+.filter-price-wrap:focus-within {
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.32);
+}
+
+.filter-price-sep {
+  flex: none;
+  padding-bottom: 9px;
+  color: var(--color-ink-tertiary);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.filter-price-error {
+  margin: 6px 0 0;
+  color: var(--color-danger, #ff7b7b);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.filter-price-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.filter-price-preset {
+  min-height: 28px;
+  padding: 2px 9px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-canvas);
+  color: var(--color-ink-subtle);
+  font-family: var(--font-text);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.filter-price-preset:hover {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.filter-price-preset[aria-pressed="true"] {
+  border-color: rgba(94, 106, 210, 0.68);
+  background-color: rgba(94, 106, 210, 0.16);
+  color: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   7. Results toolbar, sort, active chips
+   -------------------------------------------------------------------------- */
+.list-results {
+  min-width: 0;
+  /* 桌面端给结果列保留足够高度，保证筛选面板在结果较少时仍能吸顶且不被顶栏遮挡 */
+  min-height: calc(100vh + 24px);
+  scroll-margin-top: 72px;
+}
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  min-height: 36px;
+  margin-bottom: 16px;
+}
+
+.list-toolbar__left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.list-summary {
+  margin: 0;
+  color: var(--color-ink-subtle);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+}
+
+.list-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.list-sort__label {
+  color: var(--color-ink-subtle);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.list-sort__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.list-sort__select {
+  height: 36px;
+  min-width: 190px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--color-surface-1);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.list-sort__select option {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.list-sort__select:hover {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+}
+
+.list-sort__select:focus {
+  outline: none;
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.32);
+}
+
+.list-sort__control > svg {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 13px;
+  height: 13px;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.filter-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-1);
+  color: var(--color-ink-muted);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.filter-toggle:hover {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.filter-toggle > svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.filter-toggle__chevron {
+  margin-left: 1px;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.filter-toggle[aria-expanded="true"] .filter-toggle__chevron {
+  transform: rotate(180deg);
+}
+
+.filter-toggle__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(94, 106, 210, 0.2);
+  color: #b9c0ff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Current filter chips reuse the homepage .shelf-filter / .link-button styles */
+.list-active {
+  margin-bottom: 16px;
+}
+
+.list-empty {
+  margin-top: 0;
+}
+
+.list-book-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1140px) {
+  .list-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .filter-toggle {
+    display: inline-flex;
+  }
+
+  .filter-panel {
+    position: static;
+    display: none;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 20px;
+    padding: 18px;
+  }
+
+  .filter-panel.is-open {
+    display: block;
+  }
+
+  .list-results {
+    width: 100%;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .list-container {
+    padding: 0 20px;
+  }
+
+  .list-heading {
+    padding-bottom: 24px;
+  }
+
+  .list-heading__eyebrow {
+    margin-top: 22px;
+  }
+
+  .list-heading__title {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+
+  .list-heading__lead {
+    font-size: 14px;
+  }
+
+  .list-sort__label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .list-main {
+    padding-top: 20px;
+  }
+
+  .list-container {
+    padding: 0 16px;
+  }
+
+  .list-book-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .list-toolbar {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .list-toolbar__left {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+  }
+
+  .list-sort {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .list-sort__control {
+    flex: 1 1 auto;
+  }
+
+  .list-sort__select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .list-summary {
+    font-size: 12px;
+  }
+
+  .filter-panel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .list-heading__title {
+    font-size: 28px;
+  }
+
+  .filter-panel {
+    padding: 14px;
+  }
+}

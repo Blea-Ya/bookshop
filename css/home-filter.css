@@ -1,0 +1,614 @@
+/* ==========================================================================
+   书循环 BookLoop · 首页内联筛选模块
+   --------------------------------------------------------------------------
+   替换首页原来的“推荐 / 教材教辅 / 考研资料 / 课外读物”页签：
+   点「筛选」在首页内展开完整筛选面板，不跳转其他页面；筛选控件样式复用
+   css/list.css 中的 .filter-*，这里只负责首页工具栏、开关按钮和面板布局。
+   ========================================================================== */
+
+.home-filter {
+  width: 100%;
+}
+
+.home-filter__bar {
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.home-filter__bar .shelf-summary {
+  margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   1. Filter toggle
+   -------------------------------------------------------------------------- */
+.home-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-1);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-filter-toggle:hover {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+}
+
+.home-filter-toggle[aria-expanded="true"] {
+  border-color: rgba(94, 106, 210, 0.74);
+  background-color: rgba(94, 106, 210, 0.13);
+}
+
+.home-filter-toggle__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--color-ink-subtle);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.home-filter-toggle[aria-expanded="true"] .home-filter-toggle__icon {
+  color: #b8bfff;
+}
+
+.home-filter-toggle__chevron {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-left: 1px;
+  color: var(--color-ink-subtle);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.home-filter-toggle[aria-expanded="true"] .home-filter-toggle__chevron {
+  transform: rotate(180deg);
+}
+
+.home-filter-toggle__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(94, 106, 210, 0.24);
+  color: #c2c8ff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   2. Sort control in toolbar
+   -------------------------------------------------------------------------- */
+.home-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.home-sort__label {
+  color: var(--color-ink-subtle);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.home-sort__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.home-sort__select {
+  height: 40px;
+  min-width: 194px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--color-surface-1);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-sort__select option {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.home-sort__select:hover {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+}
+
+.home-sort__select:focus {
+  outline: none;
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.32);
+}
+
+.home-sort__control > svg {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 13px;
+  height: 13px;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   3. Inline filter panel
+   -------------------------------------------------------------------------- */
+.home-filter__panel {
+  position: relative;
+  z-index: 20;
+  margin: 0 0 18px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  animation: home-filter-in 180ms var(--ease-standard) both;
+}
+
+.home-filter__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.home-filter__head .link-button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.home-filter__heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  min-width: 0;
+}
+
+.home-filter__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+}
+
+.home-filter__tip {
+  color: var(--color-ink-tertiary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.home-filter__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: 0;
+  padding-top: 16px;
+}
+
+.home-filter__col {
+  min-width: 0;
+}
+
+.home-filter__col + .home-filter__col {
+  padding-left: 26px;
+  border-left: 1px solid var(--color-hairline);
+}
+
+/* 在首页面板里，分组之间用细线分隔，不再使用列表页侧栏的纵向 padding */
+.home-filter__panel .filter-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.home-filter__panel .filter-group + .filter-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.home-filter__selects {
+  display: block;
+  margin-top: 10px;
+}
+
+/* 四级联动：学院（自定义下拉）+ 专业 / 年级 / 课程（原生下拉，随上一级更新） */
+.home-cascade__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 9px;
+  margin-top: 10px;
+}
+
+.home-cascade__field {
+  min-width: 0;
+}
+
+.home-cascade__label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--color-ink-subtle);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.1px;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.home-cascade__field.is-selected .home-cascade__label {
+  color: #b8bfff;
+}
+
+.home-cascade__native {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.home-cascade__select {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0 29px 0 11px;
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  outline: none;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.home-cascade__select:hover:not(:disabled) {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+}
+
+.home-cascade__select:focus-visible {
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.32);
+  outline: none;
+}
+
+.home-cascade__select:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.home-cascade__select option {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.home-cascade__chevron {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 13px;
+  height: 13px;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* 学院：自定义下拉列表，点击后在按钮正下方展开（始终向下），不跳转页面 */
+.college-select {
+  position: relative;
+  width: 100%;
+}
+
+.college-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 0 11px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.college-select__trigger:hover {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+}
+
+.college-select__trigger[aria-expanded="true"] {
+  border-color: var(--color-primary-focus);
+  background-color: var(--color-surface-2);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.32);
+}
+
+.college-select__trigger:focus-visible {
+  outline: 2px solid var(--color-primary-hover);
+  outline-offset: 2px;
+}
+
+.college-select__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.college-select__chevron {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.college-select__trigger[aria-expanded="true"] .college-select__chevron {
+  transform: rotate(180deg);
+}
+
+.college-select__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 30;
+  max-height: 280px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: 10px;
+  background-color: var(--color-surface-2);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  animation: college-list-in 150ms var(--ease-standard) both;
+  scrollbar-color: var(--color-hairline-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.college-select__list[hidden] {
+  display: none;
+}
+
+.college-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.college-option:hover,
+.college-option:focus {
+  outline: none;
+  background-color: var(--color-surface-3);
+  color: var(--color-ink);
+}
+
+.college-option:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--color-primary-focus);
+}
+
+.college-option[aria-selected="true"] {
+  background-color: rgba(94, 106, 210, 0.14);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.college-option__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.college-option__check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  color: #b8bfff;
+}
+
+.college-option[aria-selected="true"] .college-option__check {
+  opacity: 1;
+}
+
+@keyframes college-list-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-filter-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .home-filter__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .home-filter__col:nth-child(3) {
+    grid-column: 1 / -1;
+    padding-top: 18px;
+    padding-left: 0;
+    border-top: 1px solid var(--color-hairline);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-filter__bar {
+    justify-content: flex-start;
+  }
+
+  .home-filter__bar .shelf-summary {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  .home-sort__label {
+    display: none;
+  }
+
+  .home-sort {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .home-sort__control {
+    flex: 1 1 auto;
+  }
+
+  .home-sort__select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-filter__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .home-filter__col + .home-filter__col,
+  .home-filter__col:nth-child(3) {
+    margin-top: 16px;
+    padding-top: 16px;
+    padding-left: 0;
+    border-top: 1px solid var(--color-hairline);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-filter__bar {
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  .home-filter__bar .shelf-summary {
+    flex: 1 1 auto;
+    font-size: 12px;
+  }
+
+  .home-filter__panel {
+    padding: 16px;
+  }
+
+  .home-filter__head {
+    align-items: flex-start;
+  }
+
+  .home-filter__tip {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-filter__tip {
+    display: none;
+  }
+}

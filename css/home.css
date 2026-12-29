@@ -1,0 +1,1272 @@
+/* ==========================================================================
+   书循环 BookLoop · 首页 Demo（Linear 深色设计语言）
+   结构：顶栏导航 → Hero（标题 / 搜索 / 热门词 / 平台数据）
+        → 在售推荐（分类页签 + 可组合筛选）→ 热门学院 → 发布 CTA → 页脚
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Header / nav / account（复用 base.css 的 .site-header / .brand / .btn）
+   -------------------------------------------------------------------------- */
+.home-header .site-header__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.home-header .brand {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.home-nav {
+  display: flex;
+  align-items: center;
+  grid-column: 2;
+  justify-self: center;
+  gap: 2px;
+}
+
+.home-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-nav__link:hover {
+  color: var(--color-ink);
+  background-color: var(--color-surface-1);
+}
+
+.home-nav__link[aria-current="page"] {
+  color: var(--color-ink);
+  background-color: var(--color-surface-2);
+}
+
+.home-account {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  grid-column: 3;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.home-account__login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-account__login:hover {
+  color: var(--color-ink);
+  background-color: var(--color-surface-1);
+}
+
+.home-account__register {
+  min-height: 36px;
+  padding: 8px 14px;
+}
+
+.home-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-user__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(94, 106, 210, 0.38);
+  border-radius: var(--radius-full);
+  background-color: rgba(94, 106, 210, 0.16);
+  color: #a7afff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.home-user__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.home-user__name {
+  max-width: 140px;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-user__logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-subtle);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-user__logout:hover {
+  color: var(--color-ink);
+  background-color: var(--color-surface-1);
+}
+
+.home-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-1);
+  color: var(--color-ink-muted);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.home-menu-toggle:hover {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.home-menu-toggle__icon {
+  width: 18px;
+  height: 18px;
+}
+
+.home-menu-toggle__icon--close {
+  display: none;
+}
+
+.home-header.is-menu-open .home-menu-toggle__icon--open {
+  display: none;
+}
+
+.home-header.is-menu-open .home-menu-toggle__icon--close {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero
+   -------------------------------------------------------------------------- */
+.home-hero {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(56px, 6vw, 88px) 24px 0;
+  text-align: center;
+}
+
+.home-hero__inner {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.home-hero__eyebrow {
+  color: var(--color-ink-muted);
+}
+
+.home-hero__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(94, 106, 210, 0.18);
+}
+
+.home-hero__title {
+  margin-top: 20px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  text-wrap: balance;
+}
+
+.home-hero__lead {
+  margin-top: 20px;
+  color: var(--color-ink-subtle);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.1px;
+  text-wrap: pretty;
+}
+
+/* 搜索条：把 base.css 的输入框规格放大成首页的主交互 */
+.home-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 680px;
+  margin-top: 32px;
+  padding: 6px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.home-search:hover {
+  border-color: var(--color-hairline-tertiary);
+}
+
+.home-search:focus-within {
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.45);
+}
+
+.home-search__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: 12px;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.home-search:focus-within .home-search__icon {
+  color: var(--color-ink-muted);
+}
+
+.home-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding: 0 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.05px;
+  caret-color: var(--color-primary-hover);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.home-search__input::placeholder {
+  color: var(--color-ink-tertiary);
+  opacity: 1;
+}
+
+.home-search__input::-webkit-search-cancel-button {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.home-search__input:focus-visible {
+  outline: none;
+}
+
+.home-search__submit {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.home-hero__hot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.home-hot-label {
+  margin-right: 2px;
+  color: var(--color-ink-subtle);
+  letter-spacing: 0.1px;
+}
+
+.home-hot-term {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-1);
+  color: var(--color-ink-subtle);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  transition: color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-hot-term:hover {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+/* 平台数据：数字由 js/home.js 从 data.js 的书籍数组实时统计 */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 720px;
+  margin-top: 40px;
+  scroll-margin-top: 72px;
+  border-top: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.home-stat {
+  padding: 20px 16px 18px;
+}
+
+.home-stat + .home-stat {
+  border-left: 1px solid var(--color-hairline);
+}
+
+.home-stat__value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stat__unit {
+  color: var(--color-ink-subtle);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.home-stat__label {
+  margin-top: 4px;
+  color: var(--color-ink-subtle);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Generic section frame
+   -------------------------------------------------------------------------- */
+.home-section {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(72px, 7vw, 96px) 24px 0;
+  scroll-margin-top: 72px;
+}
+
+.home-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.home-section__heading-group {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-section__title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  text-wrap: balance;
+}
+
+.home-section__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  color: var(--color-primary-hover);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.home-section__more svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.home-section__more:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-section__more:hover svg {
+  transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   4. Shelf toolbar（分类页签 / 当前筛选 / 结果统计）
+   -------------------------------------------------------------------------- */
+.shelf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.shelf-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-canvas);
+}
+
+.shelf-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-canvas);
+  color: var(--color-ink-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.shelf-tab:hover {
+  color: var(--color-ink);
+}
+
+.shelf-tab[aria-pressed="true"] {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.shelf-tab__count {
+  color: var(--color-ink-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.shelf-tab[aria-pressed="true"] .shelf-tab__count {
+  color: var(--color-ink-subtle);
+}
+
+.shelf-summary {
+  color: var(--color-ink-subtle);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.shelf-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.shelf-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 8px 2px 10px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-1);
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.shelf-filter:hover {
+  border-color: var(--color-hairline-tertiary);
+  color: var(--color-ink);
+}
+
+.shelf-filter__label {
+  color: var(--color-ink-subtle);
+}
+
+.shelf-filter__value {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shelf-filter__close {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--color-ink-subtle);
+}
+
+.shelf-filter:hover .shelf-filter__close {
+  color: var(--color-ink);
+}
+
+.shelf-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 280px;
+  padding: 48px 24px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-1);
+  text-align: center;
+}
+
+.shelf-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink-subtle);
+}
+
+.shelf-empty__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.shelf-empty__title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.shelf-empty__text {
+  margin-top: 6px;
+  color: var(--color-ink-subtle);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.shelf-empty .btn {
+  min-height: 40px;
+  margin-top: 20px;
+  padding: 8px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   4.1 Pagination（筛选结果多于一页时显示：上一页 / 页码 / 下一页）
+   -------------------------------------------------------------------------- */
+.shelf-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.shelf-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-1);
+  color: var(--color-ink-subtle);
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.shelf-page:hover:not(:disabled):not([aria-current="page"]) {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.shelf-page[aria-current="page"] {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+  cursor: default;
+}
+
+.shelf-page:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.shelf-page--nav {
+  padding: 0 12px;
+  color: var(--color-ink-muted);
+}
+
+.shelf-page__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.shelf-page__text {
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   5. Popular colleges（热门学院入口）
+   -------------------------------------------------------------------------- */
+.college-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.college-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-1);
+  color: var(--color-ink);
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.college-card:hover {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-surface-2);
+}
+
+.college-card[aria-pressed="true"] {
+  border-color: var(--color-hairline-tertiary);
+  background-color: var(--color-surface-2);
+}
+
+.college-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-3);
+  color: var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.college-card:hover .college-card__icon,
+.college-card[aria-pressed="true"] .college-card__icon {
+  background-color: var(--color-surface-4);
+  color: var(--color-ink);
+}
+
+.college-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.college-card__name {
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.college-card__count {
+  color: var(--color-ink-subtle);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.college-card__count strong {
+  color: var(--color-ink-muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.college-card__arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--color-ink-tertiary);
+  transition: color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.college-card:hover .college-card__arrow {
+  color: var(--color-ink-muted);
+  transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   6. CTA banner
+   -------------------------------------------------------------------------- */
+.home-cta-section {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(72px, 7vw, 96px) 24px 0;
+}
+
+.home-cta__panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 48px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.home-cta__copy {
+  max-width: 660px;
+}
+
+.home-cta__title {
+  margin-top: 12px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  text-wrap: balance;
+}
+
+.home-cta__text {
+  margin-top: 10px;
+  color: var(--color-ink-subtle);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.home-cta__action {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.home-footer {
+  margin-top: clamp(72px, 7vw, 96px);
+}
+
+/* --------------------------------------------------------------------------
+   7. Toast（用于 Demo 阶段的轻量提示，不打断操作）
+   -------------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 80;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  color: var(--color-ink);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .home-section__title {
+    font-size: 36px;
+  }
+
+  .college-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .home-header .site-header__inner {
+    grid-template-columns: 1fr auto auto;
+    column-gap: 10px;
+  }
+
+  .home-account {
+    grid-column: 2;
+  }
+
+  .home-menu-toggle {
+    display: inline-flex;
+    grid-column: 3;
+  }
+
+  /* 折叠后的主导航：从顶栏下方展开的 surface-1 面板 */
+  .home-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    grid-column: auto;
+    justify-self: stretch;
+    gap: 2px;
+    padding: 8px 16px 16px;
+    border-top: 1px solid var(--color-hairline);
+    border-bottom: 1px solid var(--color-hairline-strong);
+    background-color: var(--color-surface-1);
+  }
+
+  .home-header.is-menu-open .home-nav {
+    display: flex;
+  }
+
+  .home-nav__link {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .home-account__login,
+  .home-user__logout {
+    min-height: 40px;
+  }
+
+  .home-account__register {
+    min-height: 40px;
+  }
+
+  .home-hero {
+    padding: 64px 24px 0;
+  }
+
+  .home-hero__title {
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -1.8px;
+  }
+
+  .shelf-tab {
+    min-height: 40px;
+  }
+
+  .shelf-empty .btn {
+    min-height: 44px;
+  }
+
+  .shelf-pagination {
+    gap: 4px;
+    margin-top: 20px;
+  }
+
+  .shelf-page {
+    min-width: 38px;
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  .shelf-page--nav {
+    padding: 0 8px;
+  }
+
+  .shelf-page__text {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    padding: 56px 16px 0;
+  }
+
+  .home-hero__lead {
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  .home-section {
+    padding: 72px 16px 0;
+  }
+
+  .home-section__head {
+    margin-bottom: 20px;
+  }
+
+  .home-section__title {
+    font-size: 32px;
+    letter-spacing: -0.7px;
+  }
+
+  .shelf-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .shelf-tabs {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shelf-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shelf-tab {
+    flex: 0 0 auto;
+  }
+
+  .shelf-tab__count {
+    display: none;
+  }
+
+  .home-cta-section {
+    padding: 72px 16px 0;
+  }
+
+  .home-cta__panel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .home-cta__title {
+    font-size: 24px;
+  }
+
+  .home-cta__text {
+    font-size: 14px;
+  }
+
+  .home-footer {
+    margin-top: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .college-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .college-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .college-card__arrow {
+    display: none;
+  }
+
+  .college-card__body {
+    flex: none;
+    width: 100%;
+  }
+
+  .college-card__name {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero__title {
+    margin-top: 16px;
+    font-size: 44px;
+    line-height: 1.08;
+    letter-spacing: -1.4px;
+  }
+
+  .home-hero__lead {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .home-search {
+    gap: 4px;
+    margin-top: 28px;
+    padding: 5px;
+  }
+
+  .home-search__icon {
+    margin-left: 8px;
+  }
+
+  .home-search__input {
+    padding: 0 2px;
+    font-size: 15px;
+  }
+
+  .home-search__submit {
+    padding: 0 14px;
+  }
+
+  .home-hero__hot {
+    margin-top: 14px;
+    gap: 6px;
+  }
+
+  .home-hot-term {
+    min-height: 32px;
+    padding: 2px 10px;
+  }
+
+  .home-stats {
+    margin-top: 36px;
+  }
+
+  .home-stat {
+    padding: 16px 8px 14px;
+  }
+
+  .home-stat__value {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+
+  .home-stat__unit {
+    font-size: 12px;
+  }
+
+  .home-stat__label {
+    font-size: 12px;
+  }
+
+  .home-section {
+    padding: 64px 16px 0;
+  }
+
+  .home-section__title {
+    font-size: 28px;
+  }
+
+  .home-cta-section {
+    padding: 64px 16px 0;
+  }
+
+  .home-cta__panel {
+    padding: 28px 20px;
+  }
+
+  .home-cta__title {
+    font-size: 22px;
+  }
+
+  .home-cta__action {
+    width: 100%;
+  }
+
+  .home-footer {
+    margin-top: 64px;
+  }
+
+  .home-user__name {
+    max-width: 84px;
+  }
+}
+
+@media (max-width: 400px) {
+  .home-user__name {
+    display: none;
+  }
+
+  .home-hero__title {
+    font-size: 40px;
+    letter-spacing: -1.2px;
+  }
+}
+
+/* 极窄屏：分页控件进一步收紧，保证「上一页 + 6 个页码 + 下一页」也能一行放下 */
+@media (max-width: 363px) {
+  .shelf-pagination {
+    gap: 3px;
+  }
+
+  .shelf-page {
+    min-width: 34px;
+    height: 36px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .shelf-page--nav {
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 324px) {
+  .shelf-page {
+    min-width: 30px;
+    height: 34px;
+  }
+}
